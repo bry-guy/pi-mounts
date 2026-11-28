@@ -58,7 +58,7 @@ export const agyAdapter: Adapter = {
  *  it goes stale (its background refresh fails quietly), so this is needed once. Takes effect on the next pi start. */
 export async function seedBridgeModels(vm: any, file = join(getAgentDir(), "antigravity-bridge", "models-cache.json")): Promise<boolean> {
 	if (existsSync(file)) return false;
-	const r = await vm.exec(["agy", "models"], { stdout: "pipe", stderr: "pipe" });
+	const r = await vm.exec(["agy", "models"]); // default "buffer": "pipe" streams and leaves r.stdout empty
 	const raw = String(r.stdout ?? "");
 	if (r.exitCode !== 0 || !/^\s*gemini-/m.test(raw)) return false;
 	mkdirSync(dirname(file), { recursive: true });
